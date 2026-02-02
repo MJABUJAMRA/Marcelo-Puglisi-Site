@@ -25,7 +25,7 @@ const Blog = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] pt-32 pb-24 px-6">
+    <div className="min-h-screen pt-32 pb-24 px-6">
       <div className="container mx-auto">
         <div className="text-center mb-24">
           <a href="/" className="inline-flex items-center gap-2 text-[#8C7B6E] hover:text-[#4A3728] transition-colors mb-12 uppercase tracking-[0.3em] text-[10px] font-bold">

@@ -65,7 +65,7 @@ const TreatmentDetail = () => {
   if (!treatment) return <div className="min-h-screen flex items-center justify-center font-serif text-3xl">Tratamento não encontrado</div>;
 
   return (
-    <div className="min-h-screen bg-white selection:bg-[#FDE2D9]">
+    <div className="min-h-screen selection:bg-[#FDE2D9]">
       <div className="container mx-auto max-w-5xl py-32 px-6">
         <a href="/" className="inline-flex items-center gap-4 text-[#8C7B6E] hover:text-[#4A3728] transition-colors mb-16 uppercase tracking-[0.4em] text-[10px] font-bold group">
           <ArrowLeft size={16} className="group-hover:-translate-x-2 transition-transform" /> Voltar para Home
