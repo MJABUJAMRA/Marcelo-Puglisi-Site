@@ -113,7 +113,6 @@ const Home = () => {
         </div>
       </nav>
 
-      {/* Hero Section */}
       <section id="home" className="relative min-h-screen flex items-center pt-24 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <motion.div 
@@ -184,7 +183,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* About Section */}
       <section id="sobre" className="py-40 bg-white">
         <div className="container px-6 mx-auto max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-32 items-center">
@@ -226,7 +224,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Services Grid */}
       <section id="tratamentos" className="py-40 relative">
         <div className="container px-6 mx-auto max-w-7xl">
           <div className="text-center mb-32">
@@ -258,7 +255,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
       <section className="py-40 bg-[#FAF9F6]">
         <div className="container px-6 mx-auto max-w-5xl text-center">
           <span className="text-[11px] tracking-[0.8em] uppercase text-[#8C7B6E] font-bold block mb-12">Depoimentos</span>
@@ -277,7 +273,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Blog Section */}
       <section id="blog" className="py-40">
         <div className="container px-6 mx-auto max-w-7xl">
           <div className="flex justify-between items-end mb-24">
@@ -308,8 +303,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contato" className="py-40 bg-white border-t border-[#FDE2D9]/30">
+      <footer id="contato" className="py-40 bg-white border-t border-[#FDE2D9]/30">
         <div className="container px-6 mx-auto max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-32">
             <div>
