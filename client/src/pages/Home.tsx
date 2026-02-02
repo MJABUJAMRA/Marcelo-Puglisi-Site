@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, ArrowLeft, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, ArrowLeft, MessageCircle, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Home = () => {
