@@ -81,7 +81,7 @@ const Home = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white selection:bg-[#FDE2D9] font-sans overflow-x-hidden">
+    <div className="min-h-screen bg-white selection:bg-[#FDE2D9] font-sans overflow-x-hidden silk-bg">
       {/* Dynamic Header */}
       <nav className="fixed top-0 w-full z-50 transition-all duration-500 bg-white/40 backdrop-blur-2xl border-b border-white/20">
         <div className="container h-24 flex items-center justify-between px-6 mx-auto max-w-7xl">
