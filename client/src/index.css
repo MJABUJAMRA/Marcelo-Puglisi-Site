@@ -36,228 +36,80 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 
-  --color-chart-1: hsl(var(--chart-1));
-  --color-chart-2: hsl(var(--chart-2));
-  --color-chart-3: hsl(var(--chart-3));
-  --color-chart-4: hsl(var(--chart-4));
-  --color-chart-5: hsl(var(--chart-5));
-
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
 }
 
 :root {
-  --button-outline: rgba(0, 0, 0, 0.1);
-  --badge-outline: rgba(0, 0, 0, 0.05);
+  --background: 0 0% 100%;
+  --foreground: 20 20% 15%;
 
-  --opaque-button-border-intensity: -8;
+  --card: 0 0% 100%;
+  --card-foreground: 20 20% 15%;
 
-  --elevate-1: rgba(0, 0, 0, 0.03);
-  --elevate-2: rgba(0, 0, 0, 0.08);
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 20% 15%;
 
-  /* Art direction: warm luxury / soft clinic */
-  --background: 36 33% 97%;
-  --foreground: 20 22% 12%;
+  /* Soft Salmon / Rose Gold hint */
+  --primary: 12 60% 90%; 
+  --primary-foreground: 12 30% 25%;
 
-  --card: 36 33% 98%;
-  --card-foreground: 20 22% 12%;
+  --secondary: 12 40% 97%;
+  --secondary-foreground: 20 20% 15%;
 
-  --popover: 36 33% 98%;
-  --popover-foreground: 20 22% 12%;
+  --muted: 12 20% 95%;
+  --muted-foreground: 20 10% 45%;
 
-  --primary: 14 38% 34%;
-  --primary-foreground: 36 33% 98%;
+  --accent: 12 80% 95%;
+  --accent-foreground: 12 40% 25%;
 
-  --secondary: 28 32% 92%;
-  --secondary-foreground: 18 20% 18%;
-
-  --muted: 30 24% 92%;
-  --muted-foreground: 22 10% 45%;
-
-  --accent: 14 55% 84%;
-  --accent-foreground: 20 22% 12%;
-
-  --destructive: 0 72% 54%;
+  --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 26 20% 86%;
-  --input: 26 20% 82%;
-  --ring: 14 38% 34%;
+  --border: 12 20% 90%;
+  --input: 12 20% 90%;
+  --ring: 12 60% 80%;
 
-  --chart-1: 14 38% 34%;
-  --chart-2: 199 54% 38%;
-  --chart-3: 34 66% 48%;
-  --chart-4: 262 48% 45%;
-  --chart-5: 0 72% 54%;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
 
-  --font-sans: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
-  --font-serif: "Cormorant Garamond", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-
-  --radius: 16px;
-}
-
-.dark {
-  --button-outline: rgba(255, 255, 255, 0.12);
-  --badge-outline: rgba(255, 255, 255, 0.07);
-
-  --opaque-button-border-intensity: 9;
-
-  --elevate-1: rgba(255, 255, 255, 0.04);
-  --elevate-2: rgba(255, 255, 255, 0.09);
-
-  --background: 24 12% 10%;
-  --foreground: 32 22% 92%;
-
-  --card: 24 12% 12%;
-  --card-foreground: 32 22% 92%;
-
-  --popover: 24 12% 12%;
-  --popover-foreground: 32 22% 92%;
-
-  --primary: 18 48% 70%;
-  --primary-foreground: 24 12% 10%;
-
-  --secondary: 24 10% 18%;
-  --secondary-foreground: 32 22% 92%;
-
-  --muted: 24 10% 18%;
-  --muted-foreground: 28 10% 70%;
-
-  --accent: 18 38% 22%;
-  --accent-foreground: 32 22% 92%;
-
-  --destructive: 0 72% 54%;
-  --destructive-foreground: 0 0% 100%;
-
-  --border: 24 10% 22%;
-  --input: 24 10% 26%;
-  --ring: 18 48% 70%;
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  html {
-    color-scheme: light;
-  }
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
-  }
+  --radius: 0px;
 }
 
 @layer utilities {
-  .container {
-    @apply mx-auto w-full max-w-6xl px-4 md:px-6;
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  }
+  
+  .glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .lux-card {
-    @apply rounded-2xl border bg-card text-card-foreground shadow-sm;
-    box-shadow:
-      0 1px 0 0 rgba(0, 0, 0, 0.02),
-      0 18px 50px -30px rgba(0, 0, 0, 0.35);
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transform: translateY(-5px);
   }
 
-  .lux-ring {
-    box-shadow:
-      0 0 0 1px hsl(var(--border)),
-      0 18px 60px -45px rgba(0, 0, 0, 0.45);
-  }
-
-  .lux-noise {
-    position: relative;
-  }
-  .lux-noise::before {
-    content: "";
-    pointer-events: none;
-    position: absolute;
-    inset: 0;
-    opacity: 0.07;
-    mix-blend-mode: multiply;
-    background-image:
-      radial-gradient(circle at 20% 10%, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px),
-      radial-gradient(circle at 80% 30%, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px),
-      radial-gradient(circle at 40% 80%, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px);
-    background-size: 120px 120px;
-  }
-
-  .text-display {
+  .text-luxury {
     font-family: var(--font-serif);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
 
-  .hairline {
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+  .title-reveal {
+    overflow: hidden;
   }
+}
 
-  .fade-bottom {
-    mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
-  }
-
-  input[type="search"]::-webkit-search-cancel-button {
-    @apply hidden;
-  }
-
-  [contenteditable][data-placeholder]:empty::before {
-    content: attr(data-placeholder);
-    color: hsl(var(--muted-foreground));
-    pointer-events: none;
-  }
-
-  .toggle-elevate::before,
-  .toggle-elevate-2::before {
-    content: "";
-    pointer-events: none;
-    position: absolute;
-    inset: 0px;
-    border-radius: inherit;
-    z-index: -1;
-  }
-
-  .toggle-elevate.toggle-elevated::before {
-    background-color: var(--elevate-2);
-  }
-
-  .border.toggle-elevate::before {
-    inset: -1px;
-  }
-
-  .hover-elevate:not(.no-default-hover-elevate),
-  .active-elevate:not(.no-default-active-elevate),
-  .hover-elevate-2:not(.no-default-hover-elevate),
-  .active-elevate-2:not(.no-default-active-elevate) {
-    position: relative;
-    z-index: 0;
-  }
-
-  .hover-elevate:not(.no-default-hover-elevate)::after,
-  .active-elevate:not(.no-default-active-elevate)::after,
-  .hover-elevate-2:not(.no-default-hover-elevate)::after,
-  .active-elevate-2:not(.no-default-active-elevate)::after {
-    content: "";
-    pointer-events: none;
-    position: absolute;
-    inset: 0px;
-    border-radius: inherit;
-    z-index: 999;
-  }
-
-  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
-  .active-elevate:active:not(.no-default-active-elevate)::after {
-    background-color: var(--elevate-1);
-  }
-
-  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
-  .active-elevate-2:active:not(.no-default-active-elevate)::after {
-    background-color: var(--elevate-2);
-  }
-
-  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
-  .border.active-elevate:not(.no-active-interaction-elevate)::after,
-  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
-  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
-  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
-    inset: -1px;
+@layer base {
+  body {
+    @apply bg-background text-foreground;
   }
 }
