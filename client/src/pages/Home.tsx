@@ -8,94 +8,107 @@ import {
   X,
   ChevronRight,
   Sparkles,
-  Clock,
-  Star
+  Clock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
+import { useLocation } from "wouter";
 
 const Home = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [, setLocation] = useLocation();
   
   const logoMP = "/attached_assets/IMG_1738_1770238822059.jpeg";
   const bgWatercolor = "/attached_assets/Untitled_design_1770238822059.png";
   const draMarcelaPhoto = "/attached_assets/images(65)_Original_1770068107621.jpeg";
 
+  const whatsappNumber = "5511999027509";
+  const whatsappLink = `https://wa.me/${whatsappNumber}`;
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMenuOpen(false);
+  };
+
   const treatments = [
     {
       title: "Harmonização Orofacial",
       description: "Equilíbrio entre estética e funcionalidade para um rosto harmônico.",
-      image: "https://jrvwtmqn.manus.space/assets/icone_harmonizacao_orofacial-DIl3KuCN.png",
       slug: "harmonizacao-orofacial",
-      fullText: "A Harmonização Orofacial é um conjunto de procedimentos estéticos combinados para melhorar a harmonia do rosto, transformando traços e tratando o envelhecimento facial com uma visão holística e individualizada."
+      fullText: "A odontologia expandiu muito, e trata também o rosto do paciente como um conjunto, buscando harmonia, saúde, estética e bem estar geral. O cirurgião dentista é o profissional mais capacitado para exercer a Harmonização Orofacial, incluindo o equilíbrio da musculatura, posicionamento dos dentes, sorriso, bruxismo e o tratamento das rugas faciais, além de melhorar o contorno do rosto."
+    },
+    {
+      title: "Toxina Botulínica",
+      description: "Neuromodulador para tratamento de rugas e bruxismo.",
+      slug: "toxina-botulinica",
+      fullText: "Neuro modulador conhecido popularmente como Botox. Uma neurotoxina utilizada para várias funções como rangimento ou apertamento dos dentes (bruxismo), dores de cabeça causadas por tensão, sorriso gengival, melhora das rugas de expressão, pés de galinha, rugas do queixo que vão surgindo com o envelhecimento. Além de ajudar bastante nos casos de assimetria facial."
     },
     {
       title: "Preenchimento Labial",
       description: "Volume e contorno definidos com ácido hialurônico.",
-      image: "https://jrvwtmqn.manus.space/assets/icone_preenchimento_labial-Dd4CWuLJ.png",
       slug: "preenchimento-labial",
-      fullText: "O preenchimento labial utiliza ácido hialurônico para devolver volume, projetar o lábio e definir o arco do cupido, sempre respeitando a anatomia individual."
+      fullText: "Preenchimento realizado com ác. Hialurônico, sendo indicado para lábios finos, lábios assimétricos, para ganharmos volume (projeção) e/ou contorno, para melhorar o aspecto de boca triste (altura das comissuras labiais alinhadas) e prevenir o envelhecimento. Também podemos amenizar o código de barras (rugas que se formam ao redor da boca) e deixá-lo com volume de acordo com o perfil de cada paciente."
     },
     {
-      title: "Toxina Botulínica",
-      description: "Suavização de rugas e tratamento funcional.",
-      image: "https://jrvwtmqn.manus.space/assets/icone_toxina_botulinica-a17kbvCO.png",
-      slug: "toxina-botulinica",
-      fullText: "Utilizada tanto para fins estéticos quanto funcionais, proporcionando um aspecto descansado e rejuvenescido."
+      title: "Preenchimento com Ác. Hialurônico",
+      description: "Correção dos sinais de envelhecimento e volumização facial.",
+      slug: "preenchimento-acido-hialuronico",
+      fullText: "O Ác. Hialurônico é uma substância utilizada para preencher certas regiões da face com o objetivo de corrigir os sinais de envelhecimento, equilibrando a estética da face. É necessária uma análise facial bem-feita baseada nas proporções da face de cada paciente. Suas indicações são: Efeito lifting facial, tratamento de sulcos, rugas finas, volumização, rinomodelação, melhora do contorno facial, preenchimento de mandíbula, mento e maçã do rosto."
     },
     {
       title: "Bichectomia",
       description: "Afinamento facial e redução das bochechas.",
-      image: "https://jrvwtmqn.manus.space/assets/icone_bichectomia-CPDPU4Jb.png",
       slug: "bichectomia",
-      fullText: "Remoção parcial das bolas de Bichat para afinar o rosto e destacar as maçãs."
+      fullText: "A Bichectomia é um procedimento cirúrgico que consiste na remoção da parte de um coxim gorduroso profundo localizado entre os músculos masséter e bucinador, na região das bochechas, o que gera aumento do corredor bucal e a diminuição tridimensional do terço inferior da face. É uma cirurgia feita no consultório e com uma recuperação normalmente tranquila, além de não deixar cicatriz aparente."
     },
     {
       title: "Bioestimuladores",
       description: "Produção natural de colágeno para firmeza.",
-      image: "https://jrvwtmqn.manus.space/assets/icone_bioestimuladores-BF8s--QH.png",
       slug: "bioestimuladores",
-      fullText: "Substâncias que estimulam a formação de novo colágeno, combatendo a flacidez."
+      fullText: "Começamos a perder colágeno a partir dos 25 anos de idade. Uma perda de aproximadamente 1% ao ano. Os Bioestimuladores são substâncias que quando injetadas na pele, promovem a formação de novo colágeno e portanto, proporcionando rejuvenescimento dos locais tratados. Recupera perda de volume, melhora flacidez, elasticidade, hidratação da pele, proporções perdidas, além da melhora do tônus e vitalidade cutânea."
     },
     {
       title: "Fios de PDO",
       description: "Sustentação e estímulo de colágeno.",
-      image: "https://jrvwtmqn.manus.space/assets/icone_fios_pdo-vy421lq1.png",
       slug: "fios-pdo",
-      fullText: "Fios absorvíveis que criam efeito lifting imediato e estimulam colágeno a longo prazo."
+      fullText: "Os fios de PDO são constituídos de polidioxanona (material biocompatível e absorvível pelo corpo) apresentando grande capacidade de estímulo de colágeno, correção volumétrica das áreas deprimidas como sulcos, rugas, depressões cutâneas e cicatrizes atróficas, aumenta a espessura dérmica, além de reposicionar os principais ligamentos da face. Promove resultados eficazes, do bioestímulo de colágeno ao lifting."
+    },
+    {
+      title: "Laminados Cerâmicos",
+      description: "Lentes de contato dental e facetas de porcelana.",
+      slug: "laminados-ceramicos",
+      fullText: "A lente de contato dental é uma lâmina de porcelana muito fina moldada em uma impressora 3D e depois de pronta, cimentada uma a uma sobre os dentes do paciente. Tem como objetivo deixar os dentes mais claros e sem defeitos, perfeitos e alinhados, além de melhorar a autoestima do paciente. Indicada para casos de dentes mal posicionados, separados, quebrados ou desgastados."
     },
     {
       title: "Odontologia Estética",
-      description: "Foco na saúde bucal e estética dental.",
-      image: "https://jrvwtmqn.manus.space/assets/icone_odontologia-CKhhFgvK.png",
-      slug: "odontologia-estetica",
-      fullText: "Serviços focados na saúde bucal e estética dental, garantindo um sorriso radiante."
+      description: "Saúde bucal e estética dental integradas.",
+      slug: "odontologia",
+      fullText: "Muito além do que tratar os dentes, a odontologia de hoje tem o poder de aumentar a autoestima dos pacientes, trazendo equilíbrio, beleza e rejuvenescimento. Não é sobre devolver ou criar beleza. É sobre mudar vidas! Trazer alegria e autoestima. Essa é a Odontologia Estética."
     }
   ];
 
-  const testimonials = [
-    {
-      name: "Ana Silva",
-      treatment: "Harmonização Orofacial",
-      text: "Resultado incrível! A Dra. Marcela é muito cuidadosa e atenciosa. Me sinto muito mais confiante."
-    }
-  ];
+  const aboutDra = {
+    title: "Dra. Marcela Puglisi",
+    bio: "Graduada na UNISA, especialista em Endodontia, Prótese e Harmonização Facial. Membro da ABRAHOF (Associação Brasileira de Harmonização Orofacial) e SBTI (Sociedade Brasileira de Toxina Botulínica e Implantes Faciais).",
+    philosophy: "Dra Marcela Puglisi trabalha com novos conceitos na HOF, abordando o caso humanístico aliado à ciência e a arte (cultura), proporcionando um sorriso harmônico com a face. Sempre em constante estudo e atualização na HOF e odontologia estética. Trata de cada paciente de forma individualizada para obter os melhores resultados, trabalhando sempre com a naturalidade."
+  };
 
   return (
     <div
       className="min-h-screen selection:bg-[#FDE2D9] font-sans overflow-x-hidden"
       style={{
         backgroundImage: `url(${bgWatercolor})`,
-        backgroundRepeat: "repeat",
+        backgroundRepeat: "no-repeat",
         backgroundSize: "cover",
-        backgroundPosition: "center",
+        backgroundPosition: "center top",
         backgroundAttachment: "fixed",
       }}
     >
-      {/* Dynamic Header */}
-      <nav className="fixed top-0 w-full z-50 transition-all duration-500 bg-white/40 backdrop-blur-2xl border-b border-white/20">
+      <nav className="fixed top-0 w-full z-50 transition-all duration-500 bg-white/70 backdrop-blur-xl border-b border-white/30">
         <div className="container h-24 flex items-center justify-between px-6 mx-auto max-w-7xl">
-          <a href="/" className="flex items-center gap-6 group cursor-pointer">
+          <a href="/" className="flex items-center gap-6 group cursor-pointer" data-testid="link-home">
             <div className="relative">
               <img src={logoMP} alt="Logo MP" className="h-16 w-auto mix-blend-multiply transition-transform duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 bg-white/10 blur-xl -z-10 group-hover:bg-[#FDE2D9]/30 transition-all" />
@@ -107,36 +120,49 @@ const Home = () => {
           </a>
           
           <div className="hidden lg:flex items-center gap-12 text-[10px] uppercase tracking-[0.4em] font-bold text-[#4A3728]">
-            <a href="#home" className="hover:text-[#F4A48E] transition-all">Início</a>
-            <a href="#sobre" className="hover:text-[#F4A48E] transition-all">Sobre</a>
-            <a href="#tratamentos" className="hover:text-[#F4A48E] transition-all">Tratamentos</a>
-            <a href="#blog" className="hover:text-[#F4A48E] transition-all">Blog</a>
-            <a href="#contato" className="hover:text-[#F4A48E] transition-all">Contato</a>
-            <Button className="btn-luxury rounded-full px-10 h-12 tracking-[0.3em] text-[9px] font-black border-none text-white uppercase">
-              AGENDAR CONSULTA
-            </Button>
+            <button onClick={() => scrollToSection('home')} className="hover:text-[#F4A48E] transition-all cursor-pointer" data-testid="nav-inicio">Início</button>
+            <button onClick={() => scrollToSection('sobre')} className="hover:text-[#F4A48E] transition-all cursor-pointer" data-testid="nav-sobre">Sobre</button>
+            <button onClick={() => scrollToSection('tratamentos')} className="hover:text-[#F4A48E] transition-all cursor-pointer" data-testid="nav-tratamentos">Tratamentos</button>
+            <button onClick={() => setLocation('/blog')} className="hover:text-[#F4A48E] transition-all cursor-pointer" data-testid="nav-blog">Blog</button>
+            <button onClick={() => scrollToSection('contato')} className="hover:text-[#F4A48E] transition-all cursor-pointer" data-testid="nav-contato">Contato</button>
+            <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+              <Button className="btn-watercolor rounded-full px-10 h-12 tracking-[0.3em] text-[9px] font-black border-none text-[#4A3728] uppercase" data-testid="button-agendar-header">
+                <span>AGENDAR CONSULTA</span>
+              </Button>
+            </a>
           </div>
 
-          <button className="lg:hidden p-4 rounded-full bg-[#FDE2D9]/20" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <button className="lg:hidden p-4 rounded-full bg-[#FDE2D9]/20" onClick={() => setIsMenuOpen(!isMenuOpen)} data-testid="button-menu-mobile">
             {isMenuOpen ? <X size={20} className="text-[#4A3728]" /> : <Menu size={20} className="text-[#4A3728]" />}
           </button>
         </div>
-      </nav>
-      <section id="home" className="relative min-h-screen flex items-center pt-24 overflow-hidden">
-        <div className="absolute inset-0 bg-white/70 -z-20" />
-        <div className="absolute inset-0 -z-10">
-          <motion.div 
-            animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
-            transition={{ duration: 20, repeat: Infinity }}
-            className="absolute top-[-10%] right-[-10%] w-[80%] h-[80%] bg-[#FDE2D9]/30 rounded-full blur-[120px]" 
-          />
-          <motion.div 
-            animate={{ scale: [1, 1.1, 1], x: [0, 50, 0] }}
-            transition={{ duration: 15, repeat: Infinity }}
-            className="absolute bottom-[-5%] left-[-5%] w-[50%] h-[50%] bg-[#FDE2D9]/20 rounded-full blur-[100px]" 
-          />
-        </div>
 
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="lg:hidden bg-white/95 backdrop-blur-xl border-t border-[#FDE2D9]/30"
+            >
+              <div className="container px-6 py-8 flex flex-col gap-6">
+                <button onClick={() => scrollToSection('home')} className="text-left text-sm tracking-[0.2em] uppercase text-[#4A3728] font-bold">Início</button>
+                <button onClick={() => scrollToSection('sobre')} className="text-left text-sm tracking-[0.2em] uppercase text-[#4A3728] font-bold">Sobre</button>
+                <button onClick={() => scrollToSection('tratamentos')} className="text-left text-sm tracking-[0.2em] uppercase text-[#4A3728] font-bold">Tratamentos</button>
+                <button onClick={() => { setLocation('/blog'); setIsMenuOpen(false); }} className="text-left text-sm tracking-[0.2em] uppercase text-[#4A3728] font-bold">Blog</button>
+                <button onClick={() => scrollToSection('contato')} className="text-left text-sm tracking-[0.2em] uppercase text-[#4A3728] font-bold">Contato</button>
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                  <Button className="btn-watercolor w-full h-14 tracking-[0.3em] text-[10px] font-bold text-[#4A3728] uppercase rounded-2xl">
+                    <span>AGENDAR CONSULTA</span>
+                  </Button>
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+
+      <section id="home" className="relative min-h-screen flex items-center pt-24 overflow-hidden">
         <div className="container px-6 mx-auto max-w-7xl relative z-10 py-20">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <motion.div 
@@ -146,10 +172,10 @@ const Home = () => {
               className="relative"
             >
               <div className="mb-8">
-                <span className="text-[11px] tracking-[0.8em] uppercase text-[#8C7B6E] font-bold block mb-6 animate-pulse">Estética Orofacial</span>
-                <h1 className="font-serif text-8xl md:text-[140px] text-[#4A3728] leading-[0.8] mb-12">
-                  Realce sua <br />
-                  <span className="italic font-light ml-12 lg:ml-24 inline-block">Beleza</span>
+                <span className="text-[11px] tracking-[0.8em] uppercase text-[#8C7B6E] font-bold block mb-6">Harmonização Orofacial</span>
+                <h1 className="font-serif text-7xl md:text-[120px] text-[#4A3728] leading-[0.85] mb-12">
+                  Dra. Marcela<br />
+                  <span className="italic font-light ml-8 lg:ml-16 inline-block">Puglisi</span>
                 </h1>
               </div>
 
@@ -157,13 +183,22 @@ const Home = () => {
                 <div className="glass-panel p-10 rounded-3xl relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-[#FDE2D9] to-[#F4A48E]" />
                   <p className="text-[#6B5E54] font-light leading-relaxed text-xl mb-10 text-justify">
-                    Tratamentos personalizados que aliam ciência e arte para proporcionar resultados naturais e harmônicos, respeitando sua individualidade.
+                    Apaixonada por rejuvenescer pessoas, imprimindo leveza e harmonia, e realçando o ideal para o seu estilo.
                   </p>
-                  <div className="flex gap-4">
-                    <Button className="btn-luxury flex-1 h-16 rounded-2xl tracking-[0.2em] text-[9px] font-bold text-white shadow-xl">
-                      VER TRATAMENTOS
+                  <div className="flex gap-4 flex-col sm:flex-row">
+                    <Button 
+                      onClick={() => scrollToSection('tratamentos')}
+                      className="btn-watercolor flex-1 h-16 rounded-2xl tracking-[0.15em] text-[9px] font-bold text-[#4A3728] shadow-xl"
+                      data-testid="button-ver-tratamentos"
+                    >
+                      <span>VER TRATAMENTOS</span>
                     </Button>
-                    <Button variant="outline" className="flex-1 h-16 rounded-2xl border-[#FDE2D9] text-[#4A3728] tracking-[0.2em] text-[9px] font-bold hover:bg-[#FDE2D9]/20">
+                    <Button 
+                      onClick={() => scrollToSection('sobre')}
+                      variant="outline" 
+                      className="flex-1 h-16 rounded-2xl border-2 border-[#FDE2D9] text-[#4A3728] tracking-[0.15em] text-[9px] font-bold hover:bg-[#FDE2D9]/20 bg-white/50"
+                      data-testid="button-sobre-dra"
+                    >
                       SOBRE A DRA.
                     </Button>
                   </div>
@@ -192,11 +227,12 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <section id="sobre" className="py-40 bg-white">
+
+      <section id="sobre" className="py-40 bg-white/80 backdrop-blur-sm">
         <div className="container px-6 mx-auto max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-32 items-center">
             <div className="relative">
-              <div className="relative aspect-square w-full rounded-full overflow-hidden border-[18px] border-white/70 shadow-[0_30px_80px_rgba(74,55,40,0.18)]">
+              <div className="relative aspect-square w-full max-w-[500px] rounded-full overflow-hidden border-[18px] border-white/70 shadow-[0_30px_80px_rgba(74,55,40,0.18)]">
                 <img
                   src={draMarcelaPhoto}
                   alt="Dra. Marcela Profile"
@@ -210,13 +246,13 @@ const Home = () => {
               whileInView={{ opacity: 1, x: 0 }}
               className="text-left"
             >
-              <span className="text-[11px] tracking-[0.8em] text-[#8C7B6E] uppercase font-bold block mb-8">Dra. Marcela Puglisi</span>
-              <h2 className="font-serif text-6xl md:text-7xl text-[#4A3728] mb-12 italic leading-tight">Ciência e Arte em Harmonia</h2>
-              <div className="space-y-10 text-[#6B5E54] font-light leading-relaxed text-xl text-justify">
-                <p>Cirurgiã-dentista graduada pela UNISA, com especializações em Endodontia, Prótese e Harmonização Facial. Membro da ABRAHOF e da SBTI.</p>
-                <p>Apaixonada por rejuvenescer pessoas, ela alia ciência e arte para proporcionar sorrisos harmônicos e naturais, tratando cada paciente de forma individualizada para obter os melhores resultados.</p>
+              <span className="text-[11px] tracking-[0.8em] text-[#8C7B6E] uppercase font-bold block mb-8">{aboutDra.title}</span>
+              <h2 className="font-serif text-5xl md:text-6xl text-[#4A3728] mb-12 italic leading-tight">Ciência e Arte em Harmonia</h2>
+              <div className="space-y-8 text-[#6B5E54] font-light leading-relaxed text-lg text-justify">
+                <p>{aboutDra.bio}</p>
+                <p>{aboutDra.philosophy}</p>
               </div>
-              <div className="mt-16 grid grid-cols-2 gap-6">
+              <div className="mt-12 grid grid-cols-2 gap-4">
                 {["ABRAHOF", "SBTI", "Esp. Endodontia", "Esp. Prótese"].map((cert) => (
                   <div key={cert} className="glass-panel py-4 px-6 rounded-xl flex items-center gap-3">
                     <Sparkles size={14} className="text-[#F4A48E]" />
@@ -224,36 +260,41 @@ const Home = () => {
                   </div>
                 ))}
               </div>
-              <Button className="btn-luxury mt-16 h-16 px-12 rounded-2xl tracking-[0.3em] text-[10px] font-bold text-white shadow-xl">
-                AGENDAR CONSULTA
-              </Button>
+              <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                <Button className="btn-watercolor mt-12 h-16 px-12 rounded-2xl tracking-[0.3em] text-[10px] font-bold text-[#4A3728] shadow-xl" data-testid="button-agendar-sobre">
+                  <span>AGENDAR CONSULTA</span>
+                </Button>
+              </a>
             </motion.div>
           </div>
         </div>
       </section>
+
       <section id="tratamentos" className="py-40 relative">
         <div className="container px-6 mx-auto max-w-7xl">
-          <div className="text-center mb-32">
+          <div className="text-center mb-24">
             <span className="text-[11px] tracking-[0.8em] uppercase text-[#8C7B6E] font-bold block mb-4">Excelência</span>
-            <h2 className="font-serif text-7xl md:text-8xl text-[#4A3728] mb-4 italic">Nossos Serviços</h2>
+            <h2 className="font-serif text-6xl md:text-7xl text-[#4A3728] mb-4 italic">Nossos Tratamentos</h2>
             <p className="text-[#8C7B6E] text-lg font-light tracking-widest uppercase">Realce sua beleza natural com segurança</p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {treatments.map((t, i) => (
               <motion.div 
                 key={i}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className="glass-card rounded-[3rem] p-12 relative group cursor-pointer overflow-hidden flex flex-col items-center text-center"
+                transition={{ delay: i * 0.08 }}
+                className="glass-card rounded-[2.5rem] p-10 relative group cursor-pointer overflow-hidden flex flex-col text-center"
+                data-testid={`card-tratamento-${t.slug}`}
               >
-                <div className="w-20 h-20 mb-10 overflow-hidden mix-blend-multiply opacity-50 group-hover:opacity-100 transition-all duration-700">
-                  <img src={t.image} alt={t.title} className="w-full h-full object-contain" loading="lazy" />
-                </div>
-                <h3 className="font-serif text-3xl text-[#4A3728] mb-6 group-hover:scale-105 transition-transform">{t.title}</h3>
-                <p className="text-[#6B5E54] font-light text-base leading-relaxed mb-10">{t.description}</p>
-                <a href={`/tratamento/${t.slug}`} className="mt-auto flex items-center gap-4 text-[10px] tracking-[0.3em] uppercase font-bold text-[#F4A48E]">
+                <h3 className="font-serif text-2xl text-[#4A3728] mb-4 group-hover:scale-105 transition-transform">{t.title}</h3>
+                <p className="text-[#6B5E54] font-light text-sm leading-relaxed mb-8 flex-grow">{t.description}</p>
+                <a 
+                  href={`/tratamento/${t.slug}`} 
+                  className="mt-auto flex items-center justify-center gap-3 text-[10px] tracking-[0.3em] uppercase font-bold text-[#F4A48E] hover:text-[#4A3728] transition-colors"
+                  data-testid={`link-tratamento-${t.slug}`}
+                >
                   Saiba Mais <ChevronRight size={14} />
                 </a>
               </motion.div>
@@ -261,41 +302,53 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <section className="py-40 bg-[#FAF9F6]">
+
+      <section className="py-40 bg-white/80 backdrop-blur-sm">
         <div className="container px-6 mx-auto max-w-5xl text-center">
-          <span className="text-[11px] tracking-[0.8em] uppercase text-[#8C7B6E] font-bold block mb-12">Depoimentos</span>
-          {testimonials.map((testi, i) => (
-            <div key={i} className="glass-panel p-20 rounded-[4rem] relative">
-              <p className="font-serif text-4xl md:text-5xl text-[#4A3728] leading-tight mb-12 italic">"{testi.text}"</p>
-              <div className="flex flex-col items-center">
-                <span className="text-xl font-serif text-[#4A3728]">{testi.name}</span>
-                <span className="text-[10px] tracking-[0.3em] uppercase text-[#8C7B6E] font-bold mt-2">{testi.treatment}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section id="blog" className="py-40">
-        <div className="container px-6 mx-auto max-w-7xl">
-          <div className="flex justify-between items-end mb-24">
-            <div>
-              <span className="text-[11px] tracking-[0.8em] uppercase text-[#8C7B6E] font-bold block mb-4">Editorial</span>
-              <h2 className="font-serif text-7xl text-[#4A3728] italic">O Blog</h2>
-            </div>
-            <a href="/blog" className="text-[11px] tracking-[0.4em] uppercase font-bold text-[#F4A48E] flex items-center gap-4 group">
-              Ver Todos <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
+          <span className="text-[11px] tracking-[0.8em] uppercase text-[#8C7B6E] font-bold block mb-12">Beleza, Harmonia, Naturalidade</span>
+          <div className="glass-panel p-16 md:p-20 rounded-[4rem] relative">
+            <p className="font-serif text-3xl md:text-4xl text-[#4A3728] leading-relaxed mb-12 italic">
+              "Apaixonada por Rejuvenescer Pessoas, Imprimindo Leveza e Harmonia, e Realçando o Ideal para o Seu Estilo"
+            </p>
+            <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+              <Button className="btn-watercolor h-16 px-12 rounded-2xl tracking-[0.3em] text-[10px] font-bold text-[#4A3728] shadow-xl" data-testid="button-agendar-quote">
+                <span>AGENDE SUA CONSULTA</span>
+              </Button>
             </a>
           </div>
+        </div>
+      </section>
 
-          <div className="grid md:grid-cols-3 gap-12">
+      <section id="blog" className="py-40">
+        <div className="container px-6 mx-auto max-w-7xl">
+          <div className="flex justify-between items-end mb-24 flex-wrap gap-6">
+            <div>
+              <span className="text-[11px] tracking-[0.8em] uppercase text-[#8C7B6E] font-bold block mb-4">Editorial</span>
+              <h2 className="font-serif text-6xl text-[#4A3728] italic">O Blog</h2>
+            </div>
+            <button 
+              onClick={() => setLocation('/blog')}
+              className="text-[11px] tracking-[0.4em] uppercase font-bold text-[#F4A48E] flex items-center gap-4 group cursor-pointer"
+              data-testid="link-ver-todos-blog"
+            >
+              Ver Todos <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
+            </button>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
             {[
-              { date: "15 Jan 2025", title: "Harmonização Orofacial: O que saber", slug: "harmonizacao-orofacial-guia" },
-              { date: "10 Jan 2025", title: "Cuidados pós-tratamento", slug: "cuidados-pos-tratamento" },
-              { date: "05 Jan 2025", title: "Toxina Botulínica: Mitos", slug: "toxina-botulinica-mitos" }
+              { date: "Mar 2023", title: "Harmonização Orofacial: O que é e como funciona", slug: "harmonizacao-orofacial-guia" },
+              { date: "Mar 2023", title: "Toxina Botulínica: Muito além da estética", slug: "toxina-botulinica-completo" },
+              { date: "Mar 2023", title: "Bioestimuladores: Recupere o colágeno perdido", slug: "bioestimuladores-guia" }
             ].map((post, i) => (
-              <a key={i} href={`/blog/${post.slug}`} className="glass-card p-12 rounded-[3rem] group">
+              <a 
+                key={i} 
+                href={`/blog/${post.slug}`} 
+                className="glass-card p-10 rounded-[2.5rem] group"
+                data-testid={`card-blog-${post.slug}`}
+              >
                 <span className="text-[10px] tracking-[0.3em] text-[#8C7B6E] uppercase block mb-6">{post.date}</span>
-                <h3 className="font-serif text-3xl text-[#4A3728] mb-8 leading-tight group-hover:text-[#F4A48E] transition-colors">{post.title}</h3>
+                <h3 className="font-serif text-2xl text-[#4A3728] mb-8 leading-tight group-hover:text-[#F4A48E] transition-colors">{post.title}</h3>
                 <div className="flex items-center gap-4 text-[10px] tracking-[0.3em] uppercase font-bold text-[#4A3728]">
                   Ler Mais <ArrowRight size={14} />
                 </div>
@@ -304,62 +357,108 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <footer id="contato" className="py-40 bg-white border-t border-[#FDE2D9]/30">
+
+      <footer id="contato" className="py-40 bg-white/90 backdrop-blur-sm border-t border-[#FDE2D9]/30">
         <div className="container px-6 mx-auto max-w-7xl">
-          <div className="grid lg:grid-cols-2 gap-32">
+          <div className="grid lg:grid-cols-2 gap-24">
             <div>
               <span className="text-[11px] tracking-[0.8em] uppercase text-[#8C7B6E] font-bold block mb-8">Agendamento</span>
-              <h2 className="font-serif text-7xl text-[#4A3728] mb-16 italic">Entre em Contato</h2>
-              <div className="space-y-12">
-                <div className="flex gap-8 items-start">
-                  <div className="w-14 h-14 rounded-2xl bg-[#FDE2D9]/20 flex items-center justify-center shrink-0">
+              <h2 className="font-serif text-5xl md:text-6xl text-[#4A3728] mb-16 italic">Entre em Contato</h2>
+              <div className="space-y-10">
+                <div className="flex gap-6 items-start">
+                  <div className="w-14 h-14 rounded-2xl bg-[#FDE2D9]/30 flex items-center justify-center shrink-0">
                     <MapPin size={24} className="text-[#F4A48E]" />
                   </div>
                   <div>
                     <h4 className="text-[10px] tracking-[0.4em] uppercase text-[#8C7B6E] font-bold mb-3">Endereço</h4>
-                    <p className="text-2xl font-light text-[#4A3728]">Alameda Sarutaiá, 208 <br /> Jardim Paulista, São Paulo</p>
+                    <p className="text-xl font-light text-[#4A3728]">Alameda Sarutaiá, 208 <br /> Jardim Paulista, São Paulo</p>
                   </div>
                 </div>
-                <div className="flex gap-8 items-start">
-                  <div className="w-14 h-14 rounded-2xl bg-[#FDE2D9]/20 flex items-center justify-center shrink-0">
+                <div className="flex gap-6 items-start">
+                  <div className="w-14 h-14 rounded-2xl bg-[#FDE2D9]/30 flex items-center justify-center shrink-0">
                     <Phone size={24} className="text-[#F4A48E]" />
                   </div>
                   <div>
-                    <h4 className="text-[10px] tracking-[0.4em] uppercase text-[#8C7B6E] font-bold mb-3">Telefone</h4>
-                    <p className="text-2xl font-light text-[#4A3728]">(11) 91628-0110</p>
+                    <h4 className="text-[10px] tracking-[0.4em] uppercase text-[#8C7B6E] font-bold mb-3">WhatsApp</h4>
+                    <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="text-xl font-light text-[#4A3728] hover:text-[#F4A48E] transition-colors">
+                      (11) 99902-7509
+                    </a>
                   </div>
                 </div>
-                <div className="flex gap-8 items-start">
-                  <div className="w-14 h-14 rounded-2xl bg-[#FDE2D9]/20 flex items-center justify-center shrink-0">
+                <div className="flex gap-6 items-start">
+                  <div className="w-14 h-14 rounded-2xl bg-[#FDE2D9]/30 flex items-center justify-center shrink-0">
                     <Clock size={24} className="text-[#F4A48E]" />
                   </div>
                   <div>
                     <h4 className="text-[10px] tracking-[0.4em] uppercase text-[#8C7B6E] font-bold mb-3">Horário</h4>
-                    <p className="text-2xl font-light text-[#4A3728]">Seg a Sex: 8h às 18h <br /> Sáb: 8h às 14h</p>
+                    <p className="text-xl font-light text-[#4A3728]">Seg a Sex: 8h às 18h <br /> Sáb: 8h às 14h</p>
                   </div>
                 </div>
               </div>
             </div>
             
-            <div className="glass-panel p-16 rounded-[4rem]">
-              <form className="space-y-12">
-                <div className="space-y-4">
+            <div className="glass-panel p-12 md:p-16 rounded-[3rem]">
+              <h3 className="font-serif text-3xl text-[#4A3728] mb-10 italic">Solicite um Atendimento</h3>
+              <form className="space-y-8">
+                <div className="space-y-3">
                   <label className="text-[10px] tracking-[0.4em] uppercase text-[#8C7B6E] font-bold">Nome Completo</label>
-                  <input className="w-full bg-transparent border-b border-[#FDE2D9] py-4 outline-none font-light text-xl" />
+                  <input 
+                    type="text"
+                    className="w-full bg-white/50 border border-[#FDE2D9] rounded-xl py-4 px-5 outline-none font-light text-lg focus:border-[#F4A48E] transition-colors" 
+                    data-testid="input-nome"
+                  />
                 </div>
-                <div className="space-y-4">
+                <div className="space-y-3">
                   <label className="text-[10px] tracking-[0.4em] uppercase text-[#8C7B6E] font-bold">WhatsApp</label>
-                  <input className="w-full bg-transparent border-b border-[#FDE2D9] py-4 outline-none font-light text-xl" />
+                  <input 
+                    type="tel"
+                    className="w-full bg-white/50 border border-[#FDE2D9] rounded-xl py-4 px-5 outline-none font-light text-lg focus:border-[#F4A48E] transition-colors" 
+                    data-testid="input-whatsapp"
+                  />
                 </div>
-                <div className="space-y-4">
+                <div className="space-y-3">
+                  <label className="text-[10px] tracking-[0.4em] uppercase text-[#8C7B6E] font-bold">Tratamento de Interesse</label>
+                  <select 
+                    className="w-full bg-white/50 border border-[#FDE2D9] rounded-xl py-4 px-5 outline-none font-light text-lg focus:border-[#F4A48E] transition-colors"
+                    data-testid="select-tratamento"
+                  >
+                    <option value="">Selecione...</option>
+                    {treatments.map((t, i) => (
+                      <option key={i} value={t.slug}>{t.title}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-3">
                   <label className="text-[10px] tracking-[0.4em] uppercase text-[#8C7B6E] font-bold">Mensagem</label>
-                  <textarea className="w-full bg-transparent border-b border-[#FDE2D9] py-4 outline-none font-light text-xl resize-none" rows={1} />
+                  <textarea 
+                    className="w-full bg-white/50 border border-[#FDE2D9] rounded-xl py-4 px-5 outline-none font-light text-lg resize-none focus:border-[#F4A48E] transition-colors" 
+                    rows={3}
+                    data-testid="textarea-mensagem"
+                  />
                 </div>
-                <Button className="btn-luxury w-full h-20 rounded-2xl tracking-[0.4em] text-[11px] font-bold text-white shadow-xl">
-                  ENVIAR SOLICITAÇÃO
-                </Button>
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="block">
+                  <Button 
+                    type="button"
+                    className="btn-watercolor w-full h-16 rounded-2xl tracking-[0.3em] text-[10px] font-bold text-[#4A3728] shadow-xl"
+                    data-testid="button-enviar-formulario"
+                  >
+                    <span>ENVIAR VIA WHATSAPP</span>
+                  </Button>
+                </a>
               </form>
             </div>
+          </div>
+        </div>
+
+        <div className="container px-6 mx-auto max-w-7xl mt-24 pt-12 border-t border-[#FDE2D9]/30">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="flex items-center gap-4">
+              <img src={logoMP} alt="Logo MP" className="h-10 w-auto mix-blend-multiply" />
+              <span className="text-sm text-[#8C7B6E]">Dra. Marcela Puglisi - CRO-SP</span>
+            </div>
+            <p className="text-sm text-[#8C7B6E] text-center">
+              Harmonização Orofacial em São Paulo - Jardim Paulista
+            </p>
           </div>
         </div>
       </footer>
