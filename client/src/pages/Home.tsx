@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+import _9 from "@assets/9.jpg";
+
 const Home = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
@@ -87,7 +89,7 @@ const Home = () => {
         <div className="container h-24 flex items-center justify-between px-6 mx-auto max-w-7xl">
           <a href="/" className="flex items-center gap-6 group cursor-pointer">
             <div className="relative">
-              <img src="/attached_assets/IMG_1738_1770068010747.jpeg" alt="Logo" className="h-16 w-auto mix-blend-multiply transition-transform duration-700 group-hover:scale-110" />
+              <img src={_9} alt="Logo" className="h-16 w-auto mix-blend-multiply transition-transform duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 bg-white/10 blur-xl -z-10 group-hover:bg-[#FDE2D9]/30 transition-all" />
             </div>
             <div className="flex flex-col border-l border-[#FDE2D9]/40 pl-6">
@@ -112,7 +114,6 @@ const Home = () => {
           </button>
         </div>
       </nav>
-
       <section id="home" className="relative min-h-screen flex items-center pt-24 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <motion.div 
@@ -182,7 +183,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
       <section id="sobre" className="py-40 bg-white">
         <div className="container px-6 mx-auto max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-32 items-center">
@@ -223,7 +223,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
       <section id="tratamentos" className="py-40 relative">
         <div className="container px-6 mx-auto max-w-7xl">
           <div className="text-center mb-32">
@@ -254,7 +253,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
       <section className="py-40 bg-[#FAF9F6]">
         <div className="container px-6 mx-auto max-w-5xl text-center">
           <span className="text-[11px] tracking-[0.8em] uppercase text-[#8C7B6E] font-bold block mb-12">Depoimentos</span>
@@ -272,7 +270,6 @@ const Home = () => {
           ))}
         </div>
       </section>
-
       <section id="blog" className="py-40">
         <div className="container px-6 mx-auto max-w-7xl">
           <div className="flex justify-between items-end mb-24">
@@ -302,7 +299,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
       <footer id="contato" className="py-40 bg-white border-t border-[#FDE2D9]/30">
         <div className="container px-6 mx-auto max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-32">
