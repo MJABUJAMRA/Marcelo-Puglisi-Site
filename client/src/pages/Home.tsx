@@ -13,13 +13,13 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import logoMP from "@/../attached_assets/IMG_1738_1770238822059.jpeg";
-import bgWatercolor from "@/../attached_assets/Untitled_design_1770238822059.png";
-import cardBrand from "@/../attached_assets/MP_Marcela_Puglise_-_1_1770238822057.png";
-import draMarcelaPhoto from "@/../attached_assets/images(65)_Original_1770068107621.jpeg";
 
 const Home = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  
+  const logoMP = "/attached_assets/IMG_1738_1770238822059.jpeg";
+  const bgWatercolor = "/attached_assets/Untitled_design_1770238822059.png";
+  const draMarcelaPhoto = "/attached_assets/images(65)_Original_1770068107621.jpeg";
 
   const treatments = [
     {
