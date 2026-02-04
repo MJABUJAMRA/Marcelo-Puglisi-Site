@@ -1,25 +1,22 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  Instagram, 
   MapPin, 
   Phone, 
-  Mail, 
   ArrowRight,
   Menu,
   X,
-  MessageCircle,
   ChevronRight,
   Sparkles,
-  ArrowUpRight,
   Clock,
   Star
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import _9 from "@assets/9.jpg";
-
-import foto_dra_marcela_hero_Dw1_D_Ld from "@assets/foto_dra_marcela_hero-Dw1-D_Ld.jpeg";
+import logoMP from "@/../attached_assets/IMG_1738_1770238822059.jpeg";
+import bgWatercolor from "@/../attached_assets/Untitled_design_1770238822059.png";
+import cardBrand from "@/../attached_assets/MP_Marcela_Puglise_-_1_1770238822057.png";
+import draMarcelaPhoto from "@/../attached_assets/images(65)_Original_1770068107621.jpeg";
 
 const Home = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -85,13 +82,22 @@ const Home = () => {
   ];
 
   return (
-    <div className="min-h-screen selection:bg-[#FDE2D9] font-sans overflow-x-hidden">
+    <div
+      className="min-h-screen selection:bg-[#FDE2D9] font-sans overflow-x-hidden"
+      style={{
+        backgroundImage: `url(${bgWatercolor})`,
+        backgroundRepeat: "repeat",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+      }}
+    >
       {/* Dynamic Header */}
       <nav className="fixed top-0 w-full z-50 transition-all duration-500 bg-white/40 backdrop-blur-2xl border-b border-white/20">
         <div className="container h-24 flex items-center justify-between px-6 mx-auto max-w-7xl">
           <a href="/" className="flex items-center gap-6 group cursor-pointer">
             <div className="relative">
-              <img src={_9} alt="Logo" className="h-16 w-auto mix-blend-multiply transition-transform duration-700 group-hover:scale-110" />
+              <img src={logoMP} alt="Logo MP" className="h-16 w-auto mix-blend-multiply transition-transform duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 bg-white/10 blur-xl -z-10 group-hover:bg-[#FDE2D9]/30 transition-all" />
             </div>
             <div className="flex flex-col border-l border-[#FDE2D9]/40 pl-6">
@@ -117,6 +123,7 @@ const Home = () => {
         </div>
       </nav>
       <section id="home" className="relative min-h-screen flex items-center pt-24 overflow-hidden">
+        <div className="absolute inset-0 bg-white/70 -z-20" />
         <div className="absolute inset-0 -z-10">
           <motion.div 
             animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
@@ -174,9 +181,9 @@ const Home = () => {
                 <div className="absolute -inset-10 glass-panel rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition-opacity" />
                 <div className="relative aspect-[3/4] w-full max-w-[500px] overflow-hidden rounded-[4rem] shadow-[0_50px_100px_-20px_rgba(74,55,40,0.25)] border-8 border-white/50 backdrop-blur-sm">
                   <img 
-                    src="/attached_assets/images(65)_Original_1770068107621.jpeg" 
-                    alt="Dra. Marcela Puglisi" 
-                    className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110" 
+                    src={draMarcelaPhoto}
+                    alt="Dra. Marcela Puglisi"
+                    className="w-full h-full object-cover object-top transition-transform duration-[2s] group-hover:scale-105" 
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#4A3728]/20 to-transparent" />
                 </div>
@@ -189,14 +196,13 @@ const Home = () => {
         <div className="container px-6 mx-auto max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-32 items-center">
             <div className="relative">
-              <div className="relative aspect-square w-full rounded-full overflow-hidden border-[20px] border-white shadow-2xl">
-                 <img 
-                    src={foto_dra_marcela_hero_Dw1_D_Ld} 
-                    alt="Dra. Marcela Profile" 
-                    className="w-full h-full object-cover" 
-                 />
+              <div className="relative aspect-square w-full rounded-full overflow-hidden border-[18px] border-white/70 shadow-[0_30px_80px_rgba(74,55,40,0.18)]">
+                <img
+                  src={draMarcelaPhoto}
+                  alt="Dra. Marcela Profile"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
-              <div className="absolute -top-10 -left-10 w-48 h-48 glass-panel rounded-full animate-bounce-slow" />
             </div>
 
             <motion.div 
@@ -243,7 +249,7 @@ const Home = () => {
                 className="glass-card rounded-[3rem] p-12 relative group cursor-pointer overflow-hidden flex flex-col items-center text-center"
               >
                 <div className="w-20 h-20 mb-10 overflow-hidden mix-blend-multiply opacity-50 group-hover:opacity-100 transition-all duration-700">
-                  <img src={t.image} alt={t.title} className="w-full h-full object-contain" />
+                  <img src={t.image} alt={t.title} className="w-full h-full object-contain" loading="lazy" />
                 </div>
                 <h3 className="font-serif text-3xl text-[#4A3728] mb-6 group-hover:scale-105 transition-transform">{t.title}</h3>
                 <p className="text-[#6B5E54] font-light text-base leading-relaxed mb-10">{t.description}</p>
@@ -260,9 +266,6 @@ const Home = () => {
           <span className="text-[11px] tracking-[0.8em] uppercase text-[#8C7B6E] font-bold block mb-12">Depoimentos</span>
           {testimonials.map((testi, i) => (
             <div key={i} className="glass-panel p-20 rounded-[4rem] relative">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-white shadow-xl flex items-center justify-center">
-                <Star size={32} className="text-[#F4A48E] fill-[#F4A48E]" />
-              </div>
               <p className="font-serif text-4xl md:text-5xl text-[#4A3728] leading-tight mb-12 italic">"{testi.text}"</p>
               <div className="flex flex-col items-center">
                 <span className="text-xl font-serif text-[#4A3728]">{testi.name}</span>
