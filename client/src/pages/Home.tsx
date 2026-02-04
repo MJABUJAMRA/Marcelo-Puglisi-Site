@@ -19,6 +19,8 @@ import { Button } from "@/components/ui/button";
 
 import _9 from "@assets/9.jpg";
 
+import foto_dra_marcela_hero_Dw1_D_Ld from "@assets/foto_dra_marcela_hero-Dw1-D_Ld.jpeg";
+
 const Home = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
@@ -189,7 +191,7 @@ const Home = () => {
             <div className="relative">
               <div className="relative aspect-square w-full rounded-full overflow-hidden border-[20px] border-white shadow-2xl">
                  <img 
-                    src="/attached_assets/Lugar_20250410_074247_0000_Original_1770068107621.png" 
+                    src={foto_dra_marcela_hero_Dw1_D_Ld} 
                     alt="Dra. Marcela Profile" 
                     className="w-full h-full object-cover" 
                  />
